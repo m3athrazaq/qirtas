@@ -65,13 +65,30 @@
 }
 
 .cover:hover .cover-actions,
-.cover.is-repositioning .cover-actions {
+.cover.is-repositioning .cover-actions,
+.cover-actions:focus-within {
   opacity: 1;
+}
+
+.cover-actions {
+  z-index: 2;
+}
+
+/* A touch screen has no hover: the buttons stay visible (also on a wide tablet) */
+@media (hover: none) {
+  .cover-actions,
+  .head-actions {
+    opacity: 1;
+  }
 }
 
 .page-head {
   position: relative;
   padding-top: 64px;
+  /* The icon reaching up into the cover must not take the whole header with it: with its margin
+     collapsing through, the header lay over the bottom of the cover and its buttons ("change cover")
+     could not be pressed */
+  display: flow-root;
 }
 
 .page-head.has-cover {

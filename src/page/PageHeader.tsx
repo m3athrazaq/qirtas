@@ -144,11 +144,9 @@ export function PageTitleBlock({ page, editable, onEnter }: { page: PageMeta; ed
               <Smile size={15} /> {t('addIcon')}
             </button>
           )}
-          {!page.cover && (
-            <button type="button" className="btn-text" onClick={(e) => setCoverPicker(e.currentTarget)}>
-              <ImagePlus size={15} /> {t('addCover')}
-            </button>
-          )}
+          <button type="button" className="btn-text" onClick={(e) => setCoverPicker(e.currentTarget)}>
+            <ImagePlus size={15} /> {t(page.cover ? 'changeCover' : 'addCover')}
+          </button>
         </div>
       )}
       <TitleInput page={page} editable={editable} onEnter={onEnter} />
