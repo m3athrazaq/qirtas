@@ -2,22 +2,24 @@ import { NodeSelection } from '@tiptap/pm/state'
 import { CellSelection } from '@tiptap/pm/tables'
 import { useEditorState, type Editor } from '@tiptap/react'
 import { BubbleMenu } from '@tiptap/react/menus'
-import { Bold, ChevronDown, Code, Italic, Link as LinkIcon, Sparkles, Strikethrough, Underline, X } from 'lucide-react'
+import { AlignRight, Bold, ChevronDown, Code, Italic, Link as LinkIcon, Sparkles, Strikethrough, Underline, X } from 'lucide-react'
 import { memo, useCallback, useMemo, useRef, useState } from 'react'
 import { useStore } from '../data/store'
 import { t } from '../lib/i18n'
 import { Popover } from '../ui/Popover'
 import { AiActionsMenu } from '../ai/AiActionsMenu'
+import { activeAlign, ALIGNS, AlignMenu } from './AlignMenu'
 import { ColorMenu } from './ColorMenu'
 import { KINDS, TurnIntoMenu } from './TurnIntoMenu'
 import { activeKind } from './actions'
 
 export const BubbleToolbar = memo(function BubbleToolbar({ editor }: { editor: Editor }) {
   const isMobile = useStore((s) => s.isMobile)
-  const [panel, setPanel] = useState<null | 'turn' | 'color' | 'link' | 'ai'>(null)
+  const [panel, setPanel] = useState<null | 'turn' | 'color' | 'align' | 'link' | 'ai'>(null)
   const [href, setHref] = useState('')
   const turnRef = useRef<HTMLButtonElement>(null)
   const colorRef = useRef<HTMLButtonElement>(null)
+  const alignRef = useRef<HTMLButtonElement>(null)
   const aiRef = useRef<HTMLButtonElement>(null)
 
   const st = useEditorState({
@@ -31,8 +33,10 @@ export const BubbleToolbar = memo(function BubbleToolbar({ editor }: { editor: E
       link: e.isActive('link'),
       kind: activeKind(e),
       color: e.getAttributes('textStyle').color as string | undefined,
+      align: activeAlign(e),
     }),
   })
+  const AlignIcon = ALIGNS.find((a) => a.value === st.align)?.icon ?? AlignRight
   const kindLabel = KINDS.find((k) => k.kind === st.kind)?.label ?? 'bText'
   const options = useMemo(() => ({ placement: (isMobile ? 'bottom' : 'top') as 'bottom' | 'top', offset: 10, flip: true, shift: { padding: 8 } }), [isMobile])
   const shouldShow = useCallback(({ editor: e, state }: { editor: Editor; state: Editor['state'] }) => {
@@ -113,6 +117,10 @@ export const BubbleToolbar = memo(function BubbleToolbar({ editor }: { editor: E
               </span>
               <ChevronDown size={12} />
             </button>
+            <button type="button" ref={alignRef} className={'tb-btn' + (st.align ? ' is-on' : '')} title={t('align')} aria-label={t('align')} onClick={() => setPanel(panel === 'align' ? null : 'align')}>
+              <AlignIcon size={16} />
+              <ChevronDown size={12} />
+            </button>
             <span className="tb-sep" />
             <button type="button" ref={aiRef} className="tb-btn tb-ai" onClick={() => setPanel(panel === 'ai' ? null : 'ai')}>
               <Sparkles size={15} /> {t('aiMenu')}
@@ -125,6 +133,9 @@ export const BubbleToolbar = memo(function BubbleToolbar({ editor }: { editor: E
       </Popover>
       <Popover anchor={colorRef.current} open={panel === 'color'} onClose={() => setPanel(null)} sheet>
         <ColorMenu editor={editor} onDone={() => setPanel(null)} />
+      </Popover>
+      <Popover anchor={alignRef.current} open={panel === 'align'} onClose={() => setPanel(null)} sheet>
+        <AlignMenu editor={editor} onDone={() => setPanel(null)} />
       </Popover>
       <Popover anchor={aiRef.current} open={panel === 'ai'} onClose={() => setPanel(null)} sheet>
         <AiActionsMenu editor={editor} onDone={() => setPanel(null)} />

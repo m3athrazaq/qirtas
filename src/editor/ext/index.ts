@@ -3,6 +3,7 @@ import Collaboration from '@tiptap/extension-collaboration'
 import { Details, DetailsContent, DetailsSummary } from '@tiptap/extension-details'
 import { TaskItem, TaskList } from '@tiptap/extension-list'
 import { TableKit } from '@tiptap/extension-table'
+import { TextAlign } from '@tiptap/extension-text-align'
 import { BackgroundColor, Color, TextStyle } from '@tiptap/extension-text-style'
 import { Placeholder } from '@tiptap/extensions'
 import { Markdown } from '@tiptap/markdown'
@@ -48,6 +49,9 @@ export function schemaExtensions(): AnyExtension[] {
     QuranVerse,
     LocalImage,
     BlockColor,
+    // Lines can be aligned right, centered, left or justified (the selection toolbar). No keyboard
+    // shortcuts: Ctrl+Shift+R is the browser's "reload".
+    TextAlign.extend({ addKeyboardShortcuts: () => ({}) }).configure({ types: ['heading', 'paragraph'] }),
     Markdown,
   ]
 }

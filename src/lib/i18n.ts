@@ -752,6 +752,11 @@ const ar = {
   relink: 'هذا الجهاز مربوط بحساب خطأ؟ اربطه برمز من جهازك الآخر',
   relinkHow: 'اكتب رمز الربط الظاهر على جهازك الآخر. تبقى صفحات هذا الجهاز وتُدمج مع صفحات ذلك الحساب.',
   relinkShort: 'اربطه برمز',
+  align: 'المحاذاة',
+  alignRight: 'محاذاة لليمين',
+  alignCenter: 'توسيط',
+  alignLeft: 'محاذاة لليسار',
+  alignJustify: 'ضبط الأسطر من الجانبين',
 }
 
 export type Key = keyof typeof ar
@@ -1489,6 +1494,11 @@ const en: Record<Key, string> = {
   relink: 'Linked to the wrong account? Link it with a code from your other device',
   relinkHow: 'Type the link code shown on your other device. This device\'s pages stay and are merged with that account\'s.',
   relinkShort: 'Link with a code',
+  align: 'Alignment',
+  alignRight: 'Align right',
+  alignCenter: 'Center',
+  alignLeft: 'Align left',
+  alignJustify: 'Justify',
 }
 
 const dicts: Record<Lang, Record<Key, string>> = { ar, en }
